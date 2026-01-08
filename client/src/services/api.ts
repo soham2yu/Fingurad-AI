@@ -1,31 +1,22 @@
-// Network calls now live in client/src/lib/api.ts
-import {
-  uploadCSV,
-  getMetrics,
-  getTransactionsByHour,
-  getAnomaliesByHour,
-  getRiskDistribution,
-  getAnomalyReasons,
-  getFlaggedTransactions,
-  getSimulationSummary,
-  getSimulationSessions,
-} from "@/lib/api";
+// Re-export API surface from lib/api
 
-// Preserve existing api object shape for callers
+import * as lib from "@/lib/api";
+
+// Preserve existing api object shape
 export const api = {
-  uploadCSV,
-  getMetrics,
-  getTransactionsByHour,
-  getAnomaliesByHour,
-  getRiskDistribution,
-  getAnomalyReasons,
-  getFlaggedTransactions,
-  getSimulationSummary,
-  getSimulationSessions,
+  uploadCSV: lib.uploadCSV,
+  getMetrics: lib.getMetrics,
+  getTransactionsByHour: lib.getTransactionsByHour,
+  getAnomaliesByHour: lib.getAnomaliesByHour,
+  getRiskDistribution: lib.getRiskDistribution,
+  getAnomalyReasons: lib.getAnomalyReasons,
+  getFlaggedTransactions: lib.getFlaggedTransactions,
+  getSimulationSummary: lib.getSimulationSummary,
+  getSimulationSessions: lib.getSimulationSessions,
 };
 
-// Also re-export individual functions if preferred
-export {
+// Optional named exports
+export const {
   uploadCSV,
   getMetrics,
   getTransactionsByHour,
@@ -35,4 +26,4 @@ export {
   getFlaggedTransactions,
   getSimulationSummary,
   getSimulationSessions,
-};
+} = lib;
