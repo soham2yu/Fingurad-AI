@@ -11,13 +11,11 @@ import {
 } from "@shared/schema";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
-
+console.log("API BASE URL:", import.meta.env.VITE_API_BASE_URL);
 const axiosInstance = axios.create({
   baseURL: BASE_URL,
-  headers: {
-    "Content-Type": "application/json",
-  },
 });
+
 
 const uploadResponseSchema = z.object({
   message: z.string().optional(),
@@ -69,7 +67,7 @@ function handleError(context: string, error: unknown): never {
  */
 export async function getMetrics() {
   try {
-    const response = await axiosInstance.get("/metrics");
+    const response = await axiosInstance.get("/charts/metrics");
     const payload = normalizeData(response.data);
     return validateResponse(payload, metricsSchema);
   } catch (error) {
@@ -77,20 +75,16 @@ export async function getMetrics() {
   }
 }
 
-export async function uploadCSV(file: File, simulation: boolean = false) {
+export async function uploadCSV(file: File, simulation = false) {
   const formData = new FormData();
-  formData.append("file", file);
-  formData.append("simulation", String(simulation));
 
-  try {
-    const response = await axiosInstance.post("/upload", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
-    const payload = normalizeData(response.data);
-    return validateResponse(payload, uploadResponseSchema);
-  } catch (error) {
-    return handleError("Upload", error);
-  }
+  // 🔴 MUST be exactly "file"
+  formData.append("file", file);
+
+  return axiosInstance.post(
+    `/upload/?simulation_mode=${simulation}`,
+    formData
+  ).then(res => res.data);
 }
 
 export async function getTransactionsByHour() {
